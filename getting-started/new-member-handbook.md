@@ -9,6 +9,8 @@ facts:
     value: Researcher
   - label: Time to finish
     value: 30 days
+questions: []
+team: []
 ---
 ## What the department does
 
@@ -24,7 +26,7 @@ The Scientific Department studies the anomalies held on site. Its members plan t
 ## Places to know
 
 | Place | What it is for |
-|---|---|
+| ------------- | ------------------------------ |
 | Research Wing | Offices, equipment and reports |
 | Test chambers | Tests, always with an escort |
 | Shelter | Where you go during a breach |
@@ -46,6 +48,6 @@ You become a Researcher when all of this is done:
 
 Then send your reports to a supervisor. All the ranks are in [Ranks and Promotions](/getting-started/ranks-and-promotions/).
 
-## When you need help
+## aWhen you need help
 
 Ask any supervisor on your shift, or open a ticket on the Discord server. Nobody is punished for asking.
