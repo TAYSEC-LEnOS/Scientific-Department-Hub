@@ -1,0 +1,16 @@
+# The code of the site lives in TAYSEC-LEnOS/SiteTemplate. Nothing to change here.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    uses: TAYSEC-LEnOS/SiteTemplate/.github/workflows/publish.yml@main

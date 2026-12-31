@@ -1,0 +1,276 @@
+# What each person can edit at https://app.pagescms.org. A new section needs an entry here to show up there.
+media:
+  input: img
+  output: /img
+  extensions: [png, jpg, jpeg, webp, gif]
+  rename: safe
+  maxsize: 5MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: news
+    label: News
+    icon: News01
+    type: file
+    path: news.json
+    list:
+      collapsible: { collapsed: true, summary: "{date}: {title}" }
+    operations: { delete: false }
+    fields:
+      - { name: date, label: Date, type: date, required: true }
+      - { name: title, label: Title, component: line }
+      - { name: text, label: Text, component: sentence, required: true, description: One or two sentences. }
+      - { name: link, label: Link, component: link, description: "Optional. A page of this site, such as `/documents/report-001/`, or a full address." }
+
+  - name: getting-started
+    label: Getting Started
+    type: group
+    items:
+      - name: getting-started-cover
+        label: Section cover
+        type: file
+        path: getting-started/index.md
+        operations: { delete: false }
+        fields: &cover
+          - { name: title, component: title }
+          - { name: summary, component: summary }
+          - { name: order, component: order, description: Position in the menu. }
+          - { name: body, component: body }
+      - name: getting-started-pages
+        label: Pages
+        type: collection
+        path: getting-started
+        exclude: [index.md]
+        filename: "{primary}.md"
+        view: &view
+          fields: [title, category, order]
+          primary: title
+          sort: [order, title]
+          default: { sort: order, order: asc }
+        fields: &page
+          - { name: title, component: title }
+          - { name: summary, component: summary }
+          - { name: order, component: order }
+          - { name: category, component: category }
+          - { name: facts, component: facts }
+          - { name: body, component: body }
+          - { name: questions, component: questions }
+          - { name: team, component: team }
+
+  - name: code-of-conduct
+    label: Code of Conduct
+    type: group
+    items:
+      - name: code-of-conduct-cover
+        label: Section cover
+        type: file
+        path: code-of-conduct/index.md
+        operations: { delete: false }
+        fields: *cover
+      - name: code-of-conduct-pages
+        label: Chapters
+        type: collection
+        path: code-of-conduct
+        exclude: [index.md]
+        filename: "{primary}.md"
+        view: *view
+        fields: *page
+
+  - name: records
+    label: Anomaly Records
+    type: group
+    items:
+      - name: records-cover
+        label: Section cover
+        type: file
+        path: records/index.md
+        operations: { delete: false }
+        fields: *cover
+      - name: records-pages
+        label: Anomalies
+        type: collection
+        path: records
+        exclude: [index.md]
+        filename: "{primary}.md"
+        view: *view
+        fields:
+          - { name: title, component: title, description: "Such as `SCP-049: The Doctor`." }
+          - { name: summary, component: summary }
+          - name: category
+            label: Class
+            type: select
+            required: true
+            options: { values: [Safe, Euclid, Keter] }
+          - { name: order, component: order, required: true, description: "The same for the whole class: 1 for Safe, 2 for Euclid, 3 for Keter." }
+          - { name: facts, component: facts }
+          - { name: body, component: body }
+
+  - name: subdivisions
+    label: Subdivisions
+    type: group
+    items:
+      - name: subdivisions-cover
+        label: Section cover
+        type: file
+        path: subdivisions/index.md
+        operations: { delete: false }
+        fields: *cover
+      - name: subdivisions-pages
+        label: Teams
+        type: collection
+        path: subdivisions
+        exclude: [index.md]
+        filename: "{primary}.md"
+        view: *view
+        fields: *page
+
+  - name: documents
+    label: Documents
+    type: group
+    items:
+      - name: documents-cover
+        label: Section cover
+        type: file
+        path: documents/index.md
+        operations: { delete: false }
+        fields: *cover
+      - name: documents-pages
+        label: Documents
+        type: collection
+        path: documents
+        exclude: [index.md]
+        filename: "{primary}.md"
+        view: *view
+        fields: *page
+
+  - name: staff
+    label: Staff
+    type: group
+    items:
+      - name: staff-now
+        label: Staff
+        type: file
+        path: staff/index.md
+        operations: { delete: false }
+        fields: &staff
+          - { name: title, component: title }
+          - { name: summary, component: summary }
+          - { name: order, component: order }
+          - { name: team, component: team }
+          - { name: body, component: body }
+      - name: staff-history
+        label: Command history
+        type: file
+        path: staff/command-history.md
+        operations: { delete: false }
+        fields: *staff
+
+  - name: gallery
+    label: Gallery
+    icon: Image01
+    type: file
+    path: gallery/index.md
+    operations: { delete: false }
+    fields:
+      - { name: title, component: title }
+      - { name: summary, component: summary }
+      - { name: order, component: order }
+      - name: gallery
+        label: Pictures and videos
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        description: Only what the author allowed. Fill in the picture or the video, not both.
+        fields:
+          - { name: title, label: Title, component: line, required: true }
+          - { name: credit, label: Author, component: line, required: true }
+          - { name: image, label: Picture, type: image }
+          - { name: video, label: YouTube video, type: string, description: The address of the video. }
+      - { name: body, component: body }
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: faq/index.md
+    operations: { delete: false }
+    fields:
+      - { name: title, component: title }
+      - { name: summary, component: summary }
+      - { name: order, component: order }
+      - { name: questions, component: questions }
+      - { name: body, component: body }
+
+  - name: site
+    label: Site settings
+    icon: Settings01
+    type: file
+    path: site.json
+    operations: { delete: false }
+    fields:
+      - { name: name, label: Department, component: line, required: true }
+      - { name: parent, label: Installation, component: line, required: true }
+      - { name: summary, label: Summary, component: sentence, required: true, description: One sentence. It is what search engines show. }
+      - { name: motto, label: Motto, component: line }
+      - { name: emblem, label: Emblem, type: image, description: "Square, at least 420 px wide. Empty shows the Foundation seal." }
+      - { name: cover, label: Cover picture, type: image, description: "At least 1920 px wide, with the subject on the right. Empty shows the one of the main site." }
+      - { name: main, label: Main site, type: string, pattern: { regex: "^https://[^ ]*[^/ ]$", message: "Start with https:// and do not end with /" }, description: "Without it, the application buttons stay off." }
+      - { name: discord, label: Discord invite, type: string }
+      - { name: group, label: Roblox group, type: string }
+
+components:
+  # The site refuses long dashes: better to say it here than to stop the publication.
+  line:
+    type: string
+    pattern: &no-dash { regex: "^[^\u2013\u2014]*$", message: Use a comma or a colon instead of a long dash. }
+  sentence:
+    type: text
+    pattern: *no-dash
+  link:
+    type: string
+    pattern: { regex: "^(/([^ ]*/)?(#[^ ]*)?|https://[^ ]+)$", message: "Use a page such as /faq/, with / on both sides, or an address with https://" }
+  title: { type: string, label: Title, required: true, pattern: *no-dash }
+  summary: { type: text, label: Summary, pattern: *no-dash, description: One sentence. It shows at the top of the page and in lists. }
+  order: { type: number, label: Order, description: Smaller numbers come first. }
+  category: { type: string, label: Category, pattern: *no-dash, description: "Optional. Pages with the same category are listed together, so give them orders in sequence." }
+  body:
+    type: rich-text
+    label: Text
+    description: "Links to this site start and end with `/`, such as `/faq/`. Do not use long dashes: the site refuses them."
+    options: { extensions: [png, jpg, jpeg, webp, gif] }
+  facts:
+    type: object
+    label: Fact sheet
+    list:
+      collapsible: { collapsed: true, summary: "{label}: {value}" }
+    fields:
+      - { name: label, label: Name, component: line, required: true }
+      - { name: value, label: Value, component: line, required: true }
+  questions:
+    type: object
+    label: Questions
+    list:
+      collapsible: { collapsed: true, summary: "{question}" }
+    fields:
+      - { name: question, label: Question, component: line, required: true }
+      - { name: answer, label: Answer, type: rich-text, required: true }
+  team:
+    type: object
+    label: People
+    description: One group for each level, the highest first.
+    list:
+      collapsible: { collapsed: true, summary: "{name}" }
+    fields:
+      - { name: name, label: Group, component: line, required: true }
+      - name: members
+        label: Members
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{role} {name}" }
+        fields:
+          - { name: role, label: Post, component: line }
+          - { name: name, label: Roblox username, component: line, required: true, description: "The picture comes from Roblox. Write `Vacant` when nobody has the post." }
+          - { name: period, label: Period, component: line, description: "For the command history, such as `March 2026 to July 2026`." }
+          - { name: photo, label: Other picture, type: image, description: Optional. Replaces the one from Roblox. }
