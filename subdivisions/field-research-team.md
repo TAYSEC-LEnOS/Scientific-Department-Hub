@@ -17,7 +17,7 @@ team:
       - { role: Team Lead, name: Vacant }
 questions:
   - question: When are the tryouts?
-    answer: They are in the schedule on the home page of the main site.
+    answer: They are on the Schedule page of the main site.
   - question: Can I leave the team?
     answer: Yes, at any time. Tell the Team Lead.
 ---
